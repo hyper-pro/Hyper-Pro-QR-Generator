@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hyper Pro QR Generator - Create Custom QR Codes with Logos for Free</title>
+    <meta name="description" content="Use Hyper Pro QR Generator to create premium, custom QR codes with your logo and brand colors. High-quality, fast, and 100% free QR code maker.">
+    <meta name="keywords" content="hyper pro qr generator, qr code generator with logo, custom qr code, branded qr code, free qr maker, professional qr studio">
+    <meta name="author" content="Hyper Pro">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Hyper Pro QR Generator - Premium QR Code Maker">
+    <meta property="og:description" content="Generate high-quality, custom branded QR codes with logos and colors in seconds.">
+    <meta property="og:image" content="assets/logo.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Hyper Pro QR Generator - Custom QR Code Maker">
+    <meta property="twitter:description" content="Create unique branded QR codes with logos. High resolution and scan-ready.">
+    <meta property="twitter:image" content="assets/logo.png">
+
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Hyper Pro QR Generator",
+      "url": "https://yourdomain.com",
+      "description": "Premium tool for creating custom QR codes with logos and brand colors.",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any"
+    }
+    </script>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="assets/logo.png" alt="Logo" class="app-logo">
+            <span>Hyper Pro QR Generator</span>
+        </div>
+        <div class="nav-actions">
+            <button id="download-btn" class="btn btn-primary"><i class="fa-solid fa-download"></i> Download QR</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Settings Panel -->
+        <aside class="settings-panel">
+
+            <div class="setting-group">
+                <label>QR Content (URL or Text)</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-link"></i>
+                    <input type="text" id="qr-data" value="https://example.com" placeholder="Enter URL here...">
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label>Style & Shape</label>
+                <div class="grid-2">
+                    <div>
+                        <label class="sub-label">Dots Style</label>
+                        <select id="dots-style" class="custom-select">
+                            <option value="square">Square</option>
+                            <option value="rounded" selected>Rounded</option>
+                            <option value="dots">Dots</option>
+                            <option value="classy">Classy</option>
+                            <option value="extra-rounded">Extra Rounded</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="sub-label">Corners Style</label>
+                        <select id="corners-style" class="custom-select">
+                            <option value="square">Square</option>
+                            <option value="extra-rounded" selected>Rounded</option>
+                            <option value="dot">Dot</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label>Colors</label>
+                <div class="grid-2">
+                    <div>
+                        <label class="sub-label">Foreground (Dots)</label>
+                        <div class="color-picker-wrapper">
+                            <input type="color" id="color-dots" value="#111827">
+                            <span id="color-dots-val" class="color-val">#111827</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="sub-label">Background</label>
+                        <div class="color-picker-wrapper">
+                            <input type="color" id="color-bg" value="#ffffff">
+                            <span id="color-bg-val" class="color-val">#ffffff</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label>Custom Logo (Optional)</label>
+                <div class="file-upload-wrapper">
+                    <input type="file" id="logo-upload" accept="image/png, image/jpeg">
+                    <div class="upload-content">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Click to upload center logo</span>
+                    </div>
+                </div>
+                <button id="remove-logo" class="btn btn-secondary btn-small mt-1" style="display:none; width: 100%;">
+                    <i class="fa-solid fa-trash"></i> Remove Logo
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- Preview Panel -->
+        <section class="preview-panel">
+            <div class="preview-card">
+                <h2>Live Preview</h2>
+                <p>Your QR code updates automatically.</p>
+                <div class="qr-container">
+                    <div id="qr-code"></div>
+                </div>
+                <div class="export-options">
+                    <label class="sub-label">Export Format</label>
+                    <div class="format-toggles">
+                        <input type="radio" id="fmt-png" name="format" value="png" checked>
+                        <label for="fmt-png" class="format-btn">PNG</label>
+
+                        <input type="radio" id="fmt-svg" name="format" value="svg">
+                        <label for="fmt-svg" class="format-btn">SVG</label>
+
+                        <input type="radio" id="fmt-jpeg" name="format" value="jpeg">
+                        <label for="fmt-jpeg" class="format-btn">JPEG</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SEO Content Section -->
+        <section class="seo-content">
+            <div class="seo-card">
+                <h1>Hyper Pro QR Generator: The #1 Tool for Branded QR Codes</h1>
+                <p>In today's digital world, a simple black-and-white QR code isn't enough. <strong>Hyper Pro QR Generator</strong> allows you to stand out by creating custom, high-quality QR codes that reflect your brand identity. Our tool is designed for businesses, marketers, and individuals who want a professional edge.</p>
+                
+                <div class="seo-grid">
+                    <div class="seo-item">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <h3>Full Customization</h3>
+                        <p>Change dot patterns, corner shapes, and colors to match your unique style. Hyper Pro offers the most flexible design options.</p>
+                    </div>
+                    <div class="seo-item">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <h3>100% Free & Secure</h3>
+                        <p>Generate as many QR codes as you want without any hidden costs. Your data is processed locally, ensuring privacy and speed.</p>
+                    </div>
+                    <div class="seo-item">
+                        <i class="fa-solid fa-image"></i>
+                        <h3>Logo Integration</h3>
+                        <p>Upload your logo to the center of your QR code effortlessly. Hyper Pro QR Generator automatically optimizes it for scannability.</p>
+                    </div>
+                </div>
+
+                <h2>How to optimize your QR codes for Google Search</h2>
+                <p>When you use <strong>Hyper Pro QR Generator</strong>, you're not just making a code; you're creating a digital asset. To ensure your website ranks higher, use our generator to create scan-ready codes for your marketing materials, which drive traffic and improve user engagement.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
